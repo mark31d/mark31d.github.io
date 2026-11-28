@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mark — JavaScript / React Native developer</title>
+  <meta name="description" content="Портфолио Марка: JavaScript и React Native разработчик." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#hero">mark<span>@</span>dev</a>
+    <nav class="nav">
+      <a href="#about">/about</a>
+      <a href="#skills">/skills</a>
+      <a href="#projects">/projects</a>
+      <a href="#contact">/contact</a>
+    </nav>
+    <span class="signal">● online</span>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <p class="boot">&gt; connecting to target... <span class="ok">[ok]</span></p>
+
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-title" class="glitch" data-text="MARK">MARK</h1>
+          <p class="role">JavaScript / React Native developer</p>
+          <div class="actions">
+            <a class="btn btn-accent" href="#projects">[ открыть проекты ]</a>
+            <a class="btn" href="#contact">[ связаться ]</a>
+          </div>
+        </div>
+
+        <aside class="profiler frame">
+          <p class="profiler-title">// profiler</p>
+          <dl>
+            <dt>Имя</dt><dd>Марк</dd>
+            <dt>Профессия</dt><dd>Junior JS / React Native</dd>
+            <dt>Статус</dt><dd class="hl">открыт к предложениям</dd>
+            <dt>Локация</dt><dd>Украина</dd>
+            <dt>Уровень угрозы</dt><dd>низкий</dd>
+          </dl>
+          <p class="scan">scanning<span class="dots">...</span></p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2 class="section-title"><span>01</span> about.txt</h2>
+      <div class="frame panel">
+        <p>
+          Здесь будет 3–5 предложений о тебе: чем занимаешься, что учишь,
+          что хочешь делать. Напиши своими словами — потом поправим.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2 class="section-title"><span>02</span> access_level</h2>
+      <ul class="skills">
+        <li class="skill" style="--level: 70%">
+          <span class="skill-name">HTML / CSS</span>
+          <span class="bar"><span class="bar-fill"></span></span>
+          <span class="skill-value">70</span>
+        </li>
+        <li class="skill" style="--level: 65%">
+          <span class="skill-name">JavaScript</span>
+          <span class="bar"><span class="bar-fill"></span></span>
+          <span class="skill-value">65</span>
+        </li>
+        <li class="skill" style="--level: 40%">
+          <span class="skill-name">Git</span>
+          <span class="bar"><span class="bar-fill"></span></span>
+          <span class="skill-value">40</span>
+        </li>
+        <li class="skill" style="--level: 20%">
+          <span class="skill-name">React Native</span>
+          <span class="bar"><span class="bar-fill"></span></span>
+          <span class="skill-value">20</span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section">
+      <h2 class="section-title"><span>03</span> projects/</h2>
+      <ul id="projects-list" class="files">
+        <li class="file frame">
+          <span class="file-status">access granted</span>
+          <h3>project_01</h3>
+          <p>Короткое описание проекта.</p>
+          <span class="tag">JavaScript</span>
+        </li>
+        <li class="file frame">
+          <span class="file-status">access granted</span>
+          <h3>project_02</h3>
+          <p>Короткое описание проекта.</p>
+          <span class="tag">React Native</span>
+        </li>
+        <li class="file frame file-locked">
+          <span class="file-status">encrypted</span>
+          <h3>project_03</h3>
+          <p>Файл ещё расшифровывается.</p>
+        </li>
+      </ul>
+
+      <h3 class="subtitle">&gt; git log --recent</h3>
+      <p id="gh-info" class="muted">Здесь появятся репозитории из GitHub (задача с fetch).</p>
+      <ul id="gh-repos" class="repo-list"></ul>
+    </section>
+
+    <section id="contact" class="section">
+      <h2 class="section-title"><span>04</span> secure_channel</h2>
+      <div class="contact">
+        <form id="contact-form" class="frame panel form">
+          <label for="contact-name">&gt; name</label>
+          <input id="contact-name" name="name" placeholder="Как к тебе обращаться">
+          <label for="contact-message">&gt; message</label>
+          <textarea id="contact-message" name="message" rows="4" placeholder="О чём хочешь поговорить?"></textarea>
+          <button class="btn btn-accent" id="contact-btn">[ отправить ]</button>
+          <p id="contact-status" class="muted" aria-live="polite"></p>
+        </form>
+        <ul class="links">
+          <li><a class="btn" href="https://t.me/" target="_blank" rel="noopener">telegram</a></li>
+          <li><a class="btn" href="https://github.com/mark31d" target="_blank" rel="noopener">github</a></li>
+          <li><button class="btn" id="copy-email" type="button">copy email</button></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 mark@dev · все системы в норме<span class="cursor">_</span></p>
+  </footer>
+</body>
+</html>

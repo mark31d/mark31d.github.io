@@ -1,0 +1,586 @@
+:root {
+  --bg: #07090c;
+  --bg-2: #0d1117;
+  --line: #1e2a33;
+  --text: #e8edf1;
+  --muted: #7b8a96;
+  --cyan: #00d9ff;
+  --pink: #ff2a6d;
+  --yellow: #f5f200;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Oswald", Impact, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 48px 100%;
+  opacity: 0.35;
+  mask-image: radial-gradient(circle at 70% 20%, black, transparent 70%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+a {
+  color: var(--cyan);
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--bg);
+}
+
+/* ---------- Рамка с уголками ---------- */
+
+.frame {
+  position: relative;
+  background: rgba(13, 17, 23, 0.85);
+  border: 1px solid var(--line);
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--cyan);
+}
+
+.frame::before {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.frame::after {
+  right: -2px;
+  bottom: -2px;
+  border-left: none;
+  border-top: none;
+}
+
+/* ---------- Шапка ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 14px 28px;
+  background: rgba(7, 9, 12, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.logo {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--pink);
+}
+
+.nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-right: auto;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--cyan);
+}
+
+.signal {
+  color: var(--cyan);
+  font-size: 12px;
+}
+
+/* ---------- Общие блоки ---------- */
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 72px 0 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 28px;
+}
+
+.section-title span {
+  color: var(--pink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+
+.subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--cyan);
+  margin: 48px 0 8px;
+}
+
+.panel {
+  padding: 22px 26px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- Кнопки ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  font: 700 13px var(--font-mono);
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.btn:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.btn-accent {
+  color: var(--bg);
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.btn-accent:hover {
+  color: var(--bg);
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.btn:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+}
+
+/* ---------- Первый экран ---------- */
+
+.hero {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.boot {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 24px;
+}
+
+.ok {
+  color: var(--cyan);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.glitch {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(72px, 14vw, 160px);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+}
+
+.glitch::before {
+  color: var(--pink);
+  transform: translateX(-3px);
+  clip-path: inset(0 0 65% 0);
+  animation: glitch-top 3s steps(1) infinite;
+}
+
+.glitch::after {
+  color: var(--cyan);
+  transform: translateX(3px);
+  clip-path: inset(60% 0 0 0);
+  animation: glitch-bottom 3s steps(1) infinite;
+}
+
+@keyframes glitch-top {
+  0%, 88%, 100% { clip-path: inset(0 0 100% 0); }
+  90% { clip-path: inset(10% 0 60% 0); transform: translateX(-6px); }
+  94% { clip-path: inset(35% 0 40% 0); transform: translateX(4px); }
+}
+
+@keyframes glitch-bottom {
+  0%, 88%, 100% { clip-path: inset(100% 0 0 0); }
+  91% { clip-path: inset(55% 0 20% 0); transform: translateX(6px); }
+  95% { clip-path: inset(75% 0 5% 0); transform: translateX(-4px); }
+}
+
+.role {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 0 0 32px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.profiler {
+  padding: 22px 24px 18px;
+  font-size: 13px;
+}
+
+.profiler-title {
+  margin: 0 0 14px;
+  color: var(--pink);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.profiler dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.profiler dt {
+  color: var(--muted);
+}
+
+.profiler dd {
+  margin: 0;
+}
+
+.hl {
+  color: var(--yellow);
+}
+
+.scan {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  color: var(--cyan);
+}
+
+.dots {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- Навыки ---------- */
+
+.skills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.skill {
+  display: grid;
+  grid-template-columns: 160px 1fr 40px;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.skill-value {
+  color: var(--cyan);
+  text-align: right;
+}
+
+.bar {
+  display: block;
+  height: 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: var(--level);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cyan) 0,
+    var(--cyan) 6px,
+    transparent 6px,
+    transparent 8px
+  );
+}
+
+/* ---------- Проекты ---------- */
+
+.files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.file {
+  padding: 22px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.file:hover {
+  border-color: var(--cyan);
+  transform: translateY(-3px);
+}
+
+.file-status {
+  display: inline-block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+
+.file h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  margin: 0 0 8px;
+}
+
+.file p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.file-locked {
+  opacity: 0.5;
+}
+
+.file-locked .file-status {
+  color: var(--pink);
+}
+
+.tag {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--bg);
+  background: var(--yellow);
+}
+
+.repo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+/* ---------- Контакты ---------- */
+
+.contact {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.form {
+  display: grid;
+  gap: 8px;
+}
+
+.form label {
+  font-size: 13px;
+  color: var(--cyan);
+}
+
+input,
+textarea {
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+.form .btn {
+  justify-self: start;
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.links .btn {
+  width: 100%;
+  text-align: left;
+}
+
+.links .btn::before {
+  content: "> ";
+  color: var(--pink);
+}
+
+/* ---------- Подвал ---------- */
+
+.footer {
+  margin-top: 72px;
+  padding: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.cursor {
+  color: var(--cyan);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Телефон ---------- */
+
+@media (max-width: 760px) {
+  .topbar {
+    gap: 14px;
+    padding: 12px 16px;
+  }
+
+  .signal {
+    display: none;
+  }
+
+  .hero-grid,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .skill {
+    grid-template-columns: 1fr 40px;
+    gap: 6px 12px;
+  }
+
+  .skill .bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .glitch::before,
+  .glitch::after,
+  .dots,
+  .cursor {
+    animation: none;
+  }
+
+  .file,
+  .btn {
+    transition: none;
+  }
+}
