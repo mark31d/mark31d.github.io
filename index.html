@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="purple">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,9 +7,10 @@
   <meta name="description" content="Mark's portfolio: junior JavaScript / React Native developer from Ukraine.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@700;800&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@700;800&family=Inter+Tight:wght@600&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/story.js" defer></script>
 </head>
 <body>
   <div class="bg" aria-hidden="true">
@@ -31,30 +32,27 @@
   </header>
 
   <main id="top">
-    <section class="hero container" aria-label="Intro">
-      <div class="hero__text">
-        <h1 id="hero-title" class="title title--xl">
-          <span>From the first</span>
-          <span class="indent-2">line of code</span>
-          <span class="indent-1"><span class="hl">to release.</span></span>
-        </h1>
-        <p class="lead">Junior JavaScript / React Native developer from Ukraine.</p>
-        <a class="btn" href="#contact">Let's talk<span class="btn__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-      </div>
+    <section id="story" class="story" aria-label="Intro">
+      <div class="story__stage">
+        <canvas id="story-canvas" class="story__canvas" aria-hidden="true"></canvas>
 
-      <div class="stairs">
-        <div class="stairs__lamp" aria-hidden="true"></div>
-        <div class="stairs__beam" aria-hidden="true"></div>
-        <ol class="stairs__list" aria-label="Learning path, bottom to top">
-          <li class="step step--done" style="--i: 0">HTML &amp; CSS</li>
-          <li class="step step--done" style="--i: 1">JavaScript</li>
-          <li class="step step--done" style="--i: 2">DOM &amp; Events</li>
-          <li class="step step--done" style="--i: 3">Git</li>
-          <li class="step step--now" style="--i: 4">Async JS <span class="step__badge">now</span></li>
-          <li class="step step--next" style="--i: 5">Fetch &amp; APIs</li>
-          <li class="step step--next" style="--i: 6">TypeScript</li>
-          <li class="step step--next" style="--i: 7">React Native</li>
+        <ol class="story__steps">
+          <li class="story__step is-active"><b>01</b>Practice</li>
+          <li class="story__step"><b>02</b>Idea</li>
+          <li class="story__step"><b>03</b>Build</li>
+          <li class="story__step"><b>04</b>Ship</li>
         </ol>
+
+        <div class="story__intro container">
+          <p class="label">Mark — Junior JavaScript / React Native developer</p>
+          <h1 id="hero-title" class="story__title">Small commits.<br><span class="accent">Real products.</span></h1>
+          <p class="lead">Daily practice turns ideas into code — and code into products people use.</p>
+        </div>
+
+        <div class="story__outro">
+          <p class="story__title story__title--sm">Real products, <span class="accent">shipped.</span></p>
+          <a class="label" href="#about">See the work ↓</a>
+        </div>
       </div>
     </section>
 
